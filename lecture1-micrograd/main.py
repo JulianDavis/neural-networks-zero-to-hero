@@ -25,8 +25,8 @@ def main():
         # --  Forward pass  --
         predictions = [n(input) for input in inputs]
 
-        # Mean squared error loss forumla
-        # For each prediciton and "groun truth" of a target (the value as seen in the list of targets) subtract the ground
+        # Mean squared error loss formula
+        # For each prediction and "ground truth" of a target (the value as seen in the list of targets) subtract the ground
         # truth from the prediction to determine the "loss" value, then square it to drop the signedness so we're left with
         # only positive values. It doesn't need to be a square, it could be the absolute value.
         # If a prediction exactly matches the target value then you should get a loss value of zero.
@@ -44,8 +44,8 @@ def main():
         # --  Update  --
         # This is where we adjust our weights based on the results of the backward pass, this is where the "learning" is
         # reinforced and applied so that our predicted values get closer to our target values.
-        for paramter in n.parameters():
-            paramter.data += -0.1 * paramter.gradient
+        for parameter in n.parameters():
+            parameter.data += -0.1 * parameter.gradient
 
         # Print our loss value as we train, we want this to go down over time
         print(i, loss.data)
